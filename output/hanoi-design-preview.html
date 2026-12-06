@@ -1,0 +1,243 @@
+<div id="hanoi-paper-preview" aria-label="Tower of Hanoi interface concept">
+  <header class="hp-heading">
+    <div><div class="hp-eyebrow">THE RECURSION LAB / 01</div><h1>Tower of Hanoi</h1><p>A small puzzle. A closer look at recursion.</p></div>
+    <div class="hp-edition">DATA STRUCTURES<br>Interactive study</div>
+  </header>
+  <div class="hp-toolbar">
+    <div class="hp-tabs" role="group" aria-label="Simulator mode"><button type="button" data-mode="learn" aria-pressed="true">Learn</button><button type="button" data-mode="play" aria-pressed="false">Play yourself</button></div>
+    <span class="hp-disk-count">3 disks <span aria-hidden="true">·</span> A → C</span>
+  </div>
+  <div class="hp-workspace">
+    <section class="hp-simulation" aria-label="Tower simulator">
+      <div class="hp-section-line"><span id="hp-stage-label">THE TOWERS</span><span id="hp-stage-state">Ready to explore</span></div>
+      <div class="hp-board" aria-label="Three rods with numbered disks">
+        <div class="hp-peg" style="left:16.666%"></div><div class="hp-peg" style="left:50%"></div><div class="hp-peg" style="left:83.333%"></div>
+        <div class="hp-floor"></div>
+        <div class="hp-disk hp-disk-1" data-disk="1">1</div><div class="hp-disk hp-disk-2" data-disk="2">2</div><div class="hp-disk hp-disk-3" data-disk="3">3</div>
+        <button type="button" class="hp-rod" data-rod="A" aria-label="Select rod A" hidden></button><button type="button" class="hp-rod" data-rod="B" aria-label="Select rod B" hidden></button><button type="button" class="hp-rod" data-rod="C" aria-label="Select rod C" hidden></button>
+      </div>
+      <div class="hp-rod-labels"><div><b>A</b><span>Start</span></div><div><b>B</b><span>Helper</span></div><div><b>C</b><span>Goal</span></div></div>
+      <div class="hp-metrics"><span>Moves <strong id="hp-moves">0 / 7</strong></span><span id="hp-calls-wrap">Calls <strong id="hp-calls">1</strong></span><span id="hp-depth-wrap">Depth <strong id="hp-depth">1</strong></span></div>
+      <div class="hp-description" aria-live="polite"><span id="hp-event-kind">FUNCTION CALL</span><p id="hp-explanation">Move 3 disks from A to C, using B as the helper.</p></div>
+      <div class="hp-controls" id="hp-learn-controls"><button type="button" class="hp-primary" id="hp-auto">Auto run</button><button type="button" id="hp-back">Back</button><button type="button" id="hp-next">Next step →</button><button type="button" class="hp-reset" id="hp-reset">Reset</button></div>
+      <div class="hp-controls" id="hp-play-controls" hidden><button type="button" id="hp-undo">Undo move</button><button type="button" id="hp-restart">Start again</button></div>
+      <div class="hp-step-line" id="hp-step-line">Execution step 1</div>
+    </section>
+    <aside class="hp-sidebar" id="hp-learn-sidebar" aria-label="Recursion details">
+      <section><div class="hp-panel-heading"><h2>Call stack</h2><span>Top first</span></div><div id="hp-stack" aria-label="Active function calls"></div></section>
+      <section class="hp-algorithm"><div class="hp-panel-heading"><h2>The algorithm</h2><span>Pseudocode</span></div><ol id="hp-code"><li>hanoi(n, from, to, via)</li><li>  if n == 1:</li><li>    move(from, to); return 1</li><li>  left = hanoi(n−1, from, via, to)</li><li>  move(from, to)</li><li>  right = hanoi(n−1, via, to, from)</li><li>  return left + 1 + right</li></ol></section>
+    </aside>
+    <aside class="hp-sidebar" id="hp-play-sidebar" aria-label="Puzzle guidance" hidden><section><div class="hp-panel-heading"><h2>The rules</h2></div><ol class="hp-rules"><li>Move one disk at a time.</li><li>Only the top disk can move.</li><li>Keep smaller disks above larger ones.</li></ol></section><section class="hp-history"><div class="hp-panel-heading"><h2>Your moves</h2><span>Minimum: 7</span></div><div id="hp-history">Your first move starts here.</div></section></aside>
+  </div>
+  <footer class="hp-footer"><span>Observe. Step through. Try it yourself.</span><span>Interface concept</span></footer>
+</div>
+<style>
+  #hanoi-paper-preview { --hp-paper:#faf9f6; --hp-ink:#292d2a; --hp-secondary:#62675f; --hp-line:#dedfd7; --hp-wash:#f0f1eb; --hp-accent:#4b675c; background:var(--hp-paper); color:var(--hp-ink); font:14px/1.5 'Segoe UI',Arial,sans-serif; padding:30px; color-scheme:light; }
+  #hanoi-paper-preview * { box-sizing:border-box; }
+  #hanoi-paper-preview [hidden] { display:none !important; }
+  #hanoi-paper-preview h1,#hanoi-paper-preview h2,#hanoi-paper-preview p { margin:0; }
+  #hanoi-paper-preview button { font:inherit; color:inherit; background:transparent; border:1px solid var(--hp-line); border-radius:4px; padding:8px 13px; min-height:38px; }
+  #hanoi-paper-preview button:hover:not(:disabled) { background:var(--hp-wash); }
+  #hanoi-paper-preview button:disabled { opacity:.42; }
+  #hanoi-paper-preview button:focus-visible { outline:2px solid var(--hp-accent); outline-offset:3px; }
+  #hanoi-paper-preview .hp-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; padding-bottom:25px; padding-right:64px; }
+  #hanoi-paper-preview .hp-eyebrow { font-size:11px; letter-spacing:1.6px; color:var(--hp-secondary); margin-bottom:9px; }
+  #hanoi-paper-preview h1 { font:400 36px/1.2 Georgia,'Times New Roman',serif; letter-spacing:-1px; }
+  #hanoi-paper-preview .hp-heading p { color:var(--hp-secondary); margin-top:9px; }
+  #hanoi-paper-preview .hp-edition { text-align:right; font-size:11px; line-height:1.8; color:var(--hp-secondary); flex-shrink:0; }
+  #hanoi-paper-preview .hp-toolbar { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--hp-line); border-bottom:1px solid var(--hp-line); gap:12px; }
+  #hanoi-paper-preview .hp-tabs { display:flex; gap:22px; }
+  #hanoi-paper-preview .hp-tabs button { border:0; border-bottom:2px solid transparent; border-radius:0; padding:14px 1px 12px; }
+  #hanoi-paper-preview .hp-tabs button[aria-pressed="true"] { border-bottom-color:var(--hp-ink); font-weight:500; }
+  #hanoi-paper-preview .hp-disk-count { color:var(--hp-secondary); font-size:12px; white-space:nowrap; }
+  #hanoi-paper-preview .hp-disk-count span { padding:0 9px; }
+  #hanoi-paper-preview .hp-workspace { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr); }
+  #hanoi-paper-preview .hp-simulation { min-width:0; padding:24px 27px 22px 0; }
+  #hanoi-paper-preview .hp-section-line { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; align-items:center; color:var(--hp-secondary); font-size:11px; letter-spacing:.6px; }
+  #hanoi-paper-preview #hp-stage-state { font-size:12px; letter-spacing:0; }
+  #hanoi-paper-preview .hp-board { height:228px; position:relative; margin-top:12px; }
+  #hanoi-paper-preview .hp-peg { position:absolute; bottom:0; width:4px; height:151px; background:#aaa99c; border-radius:3px 3px 0 0; transform:translateX(-50%); }
+  #hanoi-paper-preview .hp-floor { position:absolute; bottom:0; width:100%; height:3px; background:#9d9d90; }
+  #hanoi-paper-preview .hp-disk { position:absolute; height:29px; display:flex; justify-content:center; align-items:center; font:500 12px/1 'Segoe UI',Arial,sans-serif; border-radius:4px; transform:translateX(-50%); transition:left .24s ease,bottom .24s ease; }
+  #hanoi-paper-preview .hp-disk-1 { width:14%; background:#b96349; color:#fff; left:16.666%; bottom:69px; }
+  #hanoi-paper-preview .hp-disk-2 { width:22%; background:#d7bb76; color:#40351c; left:16.666%; bottom:36px; }
+  #hanoi-paper-preview .hp-disk-3 { width:30%; background:#8b9f8f; color:#1f3025; left:16.666%; bottom:3px; }
+  #hanoi-paper-preview .hp-rod { position:absolute; top:0; bottom:-6px; width:33.333%; border:0; border-radius:0; z-index:2; padding:0; }
+  #hanoi-paper-preview .hp-rod[data-rod="A"] { left:0; }
+  #hanoi-paper-preview .hp-rod[data-rod="B"] { left:33.333%; }
+  #hanoi-paper-preview .hp-rod[data-rod="C"] { left:66.666%; }
+  #hanoi-paper-preview .hp-rod:hover:not(:disabled) { background:#4b675c0c; }
+  #hanoi-paper-preview .hp-rod[aria-pressed="true"] { background:#4b675c12; box-shadow:inset 0 -3px var(--hp-accent); }
+  #hanoi-paper-preview .hp-rod-labels { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; padding:14px 0 20px; }
+  #hanoi-paper-preview .hp-rod-labels b { font:400 19px Georgia,serif; display:block; }
+  #hanoi-paper-preview .hp-rod-labels span { display:block; margin-top:2px; font-size:11px; color:var(--hp-secondary); }
+  #hanoi-paper-preview .hp-metrics { display:flex; flex-wrap:wrap; gap:12px 26px; border-top:1px solid var(--hp-line); border-bottom:1px solid var(--hp-line); padding:12px 0; font-size:12px; color:var(--hp-secondary); }
+  #hanoi-paper-preview .hp-metrics strong { font-weight:500; color:var(--hp-ink); margin-left:5px; font-variant-numeric:tabular-nums; }
+  #hanoi-paper-preview .hp-description { min-height:99px; padding:19px 0 15px; }
+  #hanoi-paper-preview #hp-event-kind { font-size:11px; letter-spacing:1px; color:var(--hp-accent); }
+  #hanoi-paper-preview .hp-description p { margin-top:5px; font-size:13px; max-width:440px; }
+  #hanoi-paper-preview .hp-controls { display:flex; gap:8px; flex-wrap:wrap; }
+  #hanoi-paper-preview .hp-controls .hp-primary { background:var(--hp-ink); color:#fff; border-color:var(--hp-ink); min-width:65px; }
+  #hanoi-paper-preview .hp-controls .hp-primary:hover:not(:disabled) { background:#40473f; }
+  #hanoi-paper-preview .hp-controls .hp-reset { margin-left:auto; border-color:transparent; color:var(--hp-secondary); }
+  #hanoi-paper-preview .hp-step-line { font-size:11px; color:var(--hp-secondary); margin-top:12px; }
+  #hanoi-paper-preview .hp-sidebar { border-left:1px solid var(--hp-line); padding:24px 0 22px 24px; min-width:0; }
+  #hanoi-paper-preview .hp-panel-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:13px; }
+  #hanoi-paper-preview h2 { font:500 14px/1.4 'Segoe UI',Arial,sans-serif; }
+  #hanoi-paper-preview .hp-panel-heading > span { font-size:11px; color:var(--hp-secondary); }
+  #hanoi-paper-preview #hp-stack { min-height:192px; }
+  #hanoi-paper-preview .hp-frame { background:#f0f1eb; border-left:2px solid #c3c9be; padding:9px 11px; margin-bottom:7px; }
+  #hanoi-paper-preview .hp-frame-active { background:#e7ece5; border-left-color:var(--hp-accent); }
+  #hanoi-paper-preview .hp-frame-top { display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+  #hanoi-paper-preview .hp-frame code { font:12px/1.5 Consolas,'Courier New',monospace; }
+  #hanoi-paper-preview .hp-frame-top span { font-size:11px; color:var(--hp-secondary); }
+  #hanoi-paper-preview .hp-frame-detail { font-size:11px; color:var(--hp-secondary); margin-top:3px; }
+  #hanoi-paper-preview .hp-algorithm { margin-top:22px; border-top:1px solid var(--hp-line); padding-top:19px; }
+  #hanoi-paper-preview #hp-code { padding:0; margin:0; list-style:none; counter-reset:hp-code; font:11px/1.8 Consolas,'Courier New',monospace; }
+  #hanoi-paper-preview #hp-code li { counter-increment:hp-code; white-space:pre-wrap; overflow-wrap:anywhere; padding:3px 3px 3px 25px; position:relative; }
+  #hanoi-paper-preview #hp-code li::before { content:counter(hp-code); position:absolute; left:5px; color:#777d72; }
+  #hanoi-paper-preview #hp-code li.hp-current-line { background:#e7ece5; }
+  #hanoi-paper-preview .hp-rules { padding-left:19px; margin:0; color:var(--hp-secondary); font-size:13px; }
+  #hanoi-paper-preview .hp-rules li { margin-bottom:12px; padding-left:3px; }
+  #hanoi-paper-preview .hp-history { margin-top:30px; padding-top:20px; border-top:1px solid var(--hp-line); }
+  #hanoi-paper-preview #hp-history { font-size:12px; color:var(--hp-secondary); }
+  #hanoi-paper-preview .hp-history-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--hp-line); gap:12px; }
+  #hanoi-paper-preview .hp-empty { font-size:12px; color:var(--hp-secondary); padding:9px 0; }
+  #hanoi-paper-preview .hp-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-top:1px solid var(--hp-line); padding-top:15px; color:var(--hp-secondary); font-size:11px; }
+  @media(max-width:760px) { #hanoi-paper-preview { padding:22px; } #hanoi-paper-preview .hp-workspace { grid-template-columns:minmax(0,1fr); } #hanoi-paper-preview .hp-simulation { padding-right:0; } #hanoi-paper-preview .hp-sidebar { border-left:0; border-top:1px solid var(--hp-line); padding-left:0; display:grid; grid-template-columns:1fr 1fr; gap:22px; } #hanoi-paper-preview .hp-algorithm,#hanoi-paper-preview .hp-history { margin-top:0; padding-top:0; border-top:0; } #hanoi-paper-preview .hp-heading { padding-right:0; } #hanoi-paper-preview .hp-edition { display:none; } }
+  @media(max-width:500px) { #hanoi-paper-preview { padding:18px; } #hanoi-paper-preview h1 { font-size:30px; } #hanoi-paper-preview .hp-sidebar { grid-template-columns:minmax(0,1fr); } #hanoi-paper-preview #hp-stack { min-height:0; } #hanoi-paper-preview .hp-toolbar { flex-wrap:wrap; gap:0 12px; } #hanoi-paper-preview .hp-disk-count { padding:9px 0; } #hanoi-paper-preview .hp-controls { gap:6px; } #hanoi-paper-preview .hp-controls button { padding:8px 10px; } #hanoi-paper-preview .hp-description { min-height:110px; } }
+  @media(prefers-reduced-motion:reduce) { #hanoi-paper-preview .hp-disk { transition:none; } }
+  @media(pointer:coarse) { #hanoi-paper-preview button { min-height:44px; } }
+</style>
+<script>
+(function () {
+  const root = document.getElementById('hanoi-paper-preview');
+  const q = function (selector) { return root.querySelector(selector); };
+  const copy = function (value) { return JSON.parse(JSON.stringify(value)); };
+  const trace = [];
+  const rods = { A: [3, 2, 1], B: [], C: [] };
+  const stack = [];
+  let calls = 0, moves = 0;
+  function record(kind, message, line) { trace.push({ kind: kind, message: message, line: line, rods: copy(rods), stack: copy(stack), calls: calls, moves: moves }); }
+  function solve(n, from, to, via) {
+    calls += 1;
+    const frame = { n: n, from: from, to: to, via: via, line: 0, returned: null };
+    stack.push(frame);
+    record('FUNCTION CALL', 'Move ' + n + (n === 1 ? ' disk' : ' disks') + ' from ' + from + ' to ' + to + ', using ' + via + ' as the helper.', 0);
+    let result;
+    if (n === 1) {
+      record('BASE CASE', 'One disk remains. Move it directly; no smaller call is needed.', 1);
+      rods[to].push(rods[from].pop()); moves += 1;
+      record('MOVE DISK 1', 'Move the smallest disk from ' + from + ' to ' + to + '.', 2);
+      result = 1;
+    } else {
+      frame.line = 3;
+      record('RECURSIVE CALL', 'First, move the top ' + (n - 1) + ' to ' + via + ' to uncover disk ' + n + '.', 3);
+      const left = solve(n - 1, from, via, to);
+      rods[to].push(rods[from].pop()); moves += 1;
+      record('MOVE DISK ' + n, 'The smaller disks are clear. Move disk ' + n + ' from ' + from + ' to ' + to + '.', 4);
+      frame.line = 5;
+      record('RECURSIVE CALL', 'Now move the smaller stack from ' + via + ' onto disk ' + n + ' at ' + to + '.', 5);
+      const right = solve(n - 1, via, to, from);
+      result = left + 1 + right;
+    }
+    frame.returned = result;
+    record('RETURN ' + result, 'This call completed ' + result + (result === 1 ? ' move.' : ' moves.') + ' Return that count.', n === 1 ? 2 : 6);
+    stack.pop();
+    record(stack.length ? 'RESUME PARENT' : 'COMPLETE', stack.length ? 'Remove the finished call. Its parent resumes where it was waiting.' : 'All 3 disks are on C. The outer call returns 7; the stack is empty.', stack.length ? stack[stack.length - 1].line : 6);
+    return result;
+  }
+  solve(3, 'A', 'C', 'B');
+  let mode = 'learn', index = 0, timer = null, selected = null;
+  let manual = { A: [3, 2, 1], B: [], C: [] }, history = [];
+  let playMessage = 'Select a rod to pick up its top disk, then select a destination.', playKind = 'YOUR TURN';
+  function stop() { if (timer !== null) clearInterval(timer); timer = null; }
+  function save() {
+    if (!window.openai || typeof window.openai.setWidgetState !== 'function') return;
+    if (history.length > 128) return;
+    const result = window.openai.setWidgetState({ modelContent: { preview: 'Light editorial Hanoi interface', mode: mode }, privateContent: { index: index, history: history } });
+    if (result && result.catch) result.catch(function () {});
+  }
+  function render() {
+    const learn = mode === 'learn', event = trace[index], current = learn ? event.rods : manual;
+    root.querySelectorAll('[data-mode]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.mode === mode)); });
+    q('#hp-learn-controls').hidden = !learn; q('#hp-play-controls').hidden = learn;
+    q('#hp-learn-sidebar').hidden = !learn; q('#hp-play-sidebar').hidden = learn;
+    q('#hp-calls-wrap').hidden = !learn; q('#hp-depth-wrap').hidden = !learn;
+    q('#hp-moves').textContent = (learn ? event.moves : history.length) + ' / 7';
+    q('#hp-calls').textContent = event.calls; q('#hp-depth').textContent = event.stack.length;
+    q('#hp-stage-state').textContent = current.C.length === 3 ? 'All disks home' : (learn ? 'Follow the active call' : (selected ? 'Disk selected on ' + selected : 'Click a rod to begin'));
+    Object.keys(current).forEach(function (rod, rodIndex) {
+      current[rod].forEach(function (disk, level) { const el = q('[data-disk="' + disk + '"]'); el.style.left = (16.666666 + rodIndex * 33.333333) + '%'; el.style.bottom = (3 + level * 33) + 'px'; });
+      const button = q('[data-rod="' + rod + '"]'); button.hidden = learn; button.setAttribute('aria-pressed', String(rod === selected));
+      button.setAttribute('aria-label', 'Rod ' + rod + (current[rod].length ? ', top disk ' + current[rod][current[rod].length - 1] : ', empty'));
+    });
+    const active = learn && event.stack[event.stack.length - 1];
+    root.querySelectorAll('.hp-rod-labels span').forEach(function (label, rodIndex) {
+      const rod = ['A', 'B', 'C'][rodIndex];
+      label.textContent = active ? (active.from === rod ? 'Source' : (active.to === rod ? 'Destination' : 'Helper')) : ['Start', 'Helper', 'Goal'][rodIndex];
+    });
+    q('#hp-event-kind').textContent = learn ? event.kind : playKind;
+    q('#hp-explanation').textContent = learn ? event.message : playMessage;
+    q('#hp-step-line').textContent = learn ? 'Execution step ' + (index + 1) + ' of ' + trace.length : 'Move all three disks from A to C.';
+    q('#hp-auto').textContent = timer === null ? 'Auto run' : 'Pause'; q('#hp-auto').disabled = index === trace.length - 1;
+    q('#hp-back').disabled = index === 0; q('#hp-next').disabled = index === trace.length - 1;
+    q('#hp-undo').disabled = history.length === 0;
+    q('#hp-stack').innerHTML = event.stack.length ? event.stack.slice().reverse().map(function (frame, i) {
+      return '<div class="hp-frame' + (i === 0 ? ' hp-frame-active' : '') + '"><div class="hp-frame-top"><code>hanoi(' + frame.n + ', ' + frame.from + ', ' + frame.to + ', ' + frame.via + ')</code><span>' + (frame.returned !== null ? 'RETURN ' + frame.returned : (i === 0 ? 'ACTIVE' : 'WAITING')) + '</span></div><div class="hp-frame-detail">' + frame.from + ' → ' + frame.to + ' · helper ' + frame.via + '</div></div>';
+    }).join('') : '<p class="hp-empty">All calls have returned.</p>';
+    root.querySelectorAll('#hp-code li').forEach(function (line, lineIndex) { line.classList.toggle('hp-current-line', lineIndex === event.line); });
+    q('#hp-history').innerHTML = history.length ? history.slice(-8).map(function (move, i) { return '<div class="hp-history-row"><span>' + (Math.max(0, history.length - 8) + i + 1) + '. Disk ' + move.disk + '</span><span>' + move.from + ' → ' + move.to + '</span></div>'; }).join('') : 'Your first move starts here.';
+  }
+  root.querySelectorAll('[data-mode]').forEach(function (button) { button.addEventListener('click', function () { stop(); mode = button.dataset.mode; selected = null; render(); save(); }); });
+  q('#hp-next').addEventListener('click', function () { stop(); index = Math.min(index + 1, trace.length - 1); render(); save(); });
+  q('#hp-back').addEventListener('click', function () { stop(); index = Math.max(index - 1, 0); render(); save(); });
+  q('#hp-reset').addEventListener('click', function () { stop(); index = 0; render(); save(); });
+  q('#hp-auto').addEventListener('click', function () {
+    if (timer !== null) stop();
+    else timer = setInterval(function () { index = Math.min(index + 1, trace.length - 1); if (index === trace.length - 1) stop(); render(); save(); }, 1200);
+    render();
+  });
+  root.querySelectorAll('[data-rod]').forEach(function (button) { button.addEventListener('click', function () {
+    const target = button.dataset.rod;
+    if (manual.C.length === 3) return;
+    if (!selected) {
+      if (!manual[target].length) { playKind = 'EMPTY ROD'; playMessage = 'Choose a rod with a disk on it.'; }
+      else { selected = target; playKind = 'CHOOSE A DESTINATION'; playMessage = 'Disk ' + manual[target][manual[target].length - 1] + ' is selected. Choose another rod.'; }
+    } else if (selected === target) { selected = null; playKind = 'YOUR TURN'; playMessage = 'Selection cleared. Choose a source rod.'; }
+    else {
+      const disk = manual[selected][manual[selected].length - 1], top = manual[target][manual[target].length - 1];
+      if (top !== undefined && disk > top) { playKind = 'TRY ANOTHER ROD'; playMessage = 'Disk ' + disk + ' is larger than disk ' + top + '. It cannot go on top.'; }
+      else {
+        history.push({ from: selected, to: target, disk: disk }); manual[target].push(manual[selected].pop()); selected = null;
+        playKind = manual.C.length === 3 ? 'PUZZLE COMPLETE' : 'YOUR TURN';
+        playMessage = manual.C.length === 3 ? 'Solved in ' + history.length + ' moves.' + (history.length === 7 ? ' You found the shortest solution.' : ' The minimum is 7.') : 'Disk ' + disk + ' moved to ' + target + '. Choose your next move.';
+      }
+    }
+    render(); save();
+  }); });
+  q('#hp-undo').addEventListener('click', function () { const move = history.pop(); if (move) manual[move.from].push(manual[move.to].pop()); selected = null; playKind = 'MOVE UNDONE'; playMessage = 'Your previous position is restored.'; render(); save(); });
+  q('#hp-restart').addEventListener('click', function () { manual = { A: [3, 2, 1], B: [], C: [] }; history = []; selected = null; playKind = 'YOUR TURN'; playMessage = 'Select a rod to pick up its top disk, then select a destination.'; render(); save(); });
+  function restore(saved) {
+    if (!saved) return;
+    stop(); selected = null;
+    mode = saved.modelContent && saved.modelContent.mode === 'play' ? 'play' : 'learn';
+    const detail = saved.privateContent || {};
+    index = Number.isInteger(detail.index) ? Math.max(0, Math.min(detail.index, trace.length - 1)) : 0;
+    manual = { A: [3, 2, 1], B: [], C: [] }; history = [];
+    if (Array.isArray(detail.history)) detail.history.slice(0, 512).forEach(function (move) {
+      if (!move || !Object.hasOwn(manual, move.from) || !Object.hasOwn(manual, move.to) || move.from === move.to) return;
+      const disk = manual[move.from][manual[move.from].length - 1], top = manual[move.to][manual[move.to].length - 1];
+      if (disk !== move.disk || disk === undefined || (top !== undefined && disk > top)) return;
+      manual[move.to].push(manual[move.from].pop()); history.push({ from: move.from, to: move.to, disk: disk });
+    });
+    playKind = manual.C.length === 3 ? 'PUZZLE COMPLETE' : 'YOUR TURN';
+    playMessage = manual.C.length === 3 ? 'Solved in ' + history.length + ' moves. The minimum is 7.' : 'Select a rod to pick up its top disk, then select a destination.';
+    render();
+  }
+  if (window.openai && window.openai.widgetState) restore(window.openai.widgetState);
+  window.addEventListener('openai:set_globals', function (event) { const globals = event.detail && event.detail.globals; if (globals && globals.widgetState) restore(globals.widgetState); });
+  window.addEventListener('pagehide', stop);
+  render();
+})();
+</script>

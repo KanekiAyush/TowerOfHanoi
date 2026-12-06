@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tower of Hanoi Mini Project Overview</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; color: #303b38; }
+    body { font: 10.5pt/1.48 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { width: 210mm; height: 297mm; padding: 12mm 15mm 11mm; display: flex; flex-direction: column; }
+    h1, h2, h3, p { margin: 0; }
+    strong { font-weight: 650; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: #52675d; font-size: 8.5pt; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .mark { display: flex; align-items: end; gap: 3px; height: 14px; }
+    .mark i { width: 5px; height: 8px; border-radius: 1px; background: #b96349; }
+    .mark i:nth-child(2) { height: 11px; background: #c5a45e; }
+    .mark i:nth-child(3) { height: 14px; background: #6d8d79; }
+    h1 { font: 400 32pt/1.13 Georgia, serif; letter-spacing: -1px; color: #2d5143; margin-top: 10px; }
+    .subtitle { font-size: 11pt; color: #67736a; margin-top: 5px; }
+    .intro { margin-top: 11px; max-width: 620px; }
+    header { padding-bottom: 14px; border-bottom: 1px solid #dbe3d9; }
+    h2 { font-size: 13pt; line-height: 1.25; font-weight: 650; margin-bottom: 10px; color: #365f4c; }
+    .puzzle { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: 25px; margin-top: 16px; }
+    .puzzle p { margin-bottom: 8px; }
+    ul { padding: 0 0 0 16px; margin: 0; }
+    li { padding-left: 3px; margin: 4px 0; }
+    li::marker { color: #819f8c; }
+    figure { margin: 0; align-self: center; text-align: center; }
+    .diagram { display: block; width: 100%; height: 140px; }
+    .formula { margin-top: 7px; padding: 9px 10px; background: #f7f0df; border-radius: 5px; color: #725422; font-size: 9.4pt; }
+    .formula strong { display: block; font-size: 11pt; margin-bottom: 1px; }
+    .formula small { font-size: 8.6pt; }
+    .middle { display: grid; grid-template-columns: 1fr 1.12fr; column-gap: 29px; margin-top: 18px; padding-top: 15px; border-top: 1px solid #e1e5df; }
+    .tech h2 { color: #345d79; }
+    .tech dl { margin: 0; }
+    .tech dl > div { margin-bottom: 6px; }
+    .tech dt { color: #345d79; font-weight: 650; font-size: 10pt; }
+    .tech dd { margin: 1px 0 0; color: #4f5c56; font-size: 9.6pt; line-height: 1.45; }
+    .browser-note { background: #edf3f7; color: #425d6e; padding: 9px 11px; border-radius: 4px; font-size: 9pt; line-height: 1.45; margin-top: 11px; }
+    .features { border-left: 1px solid #e1e5df; padding-left: 24px; }
+    .features h2 { color: #9a553f; }
+    .features li { margin-top: 0; margin-bottom: 7px; font-size: 10pt; line-height: 1.48; }
+    .features li::marker { color: #bb806b; }
+    .concepts { background: #edf3eb; border-radius: 6px; padding: 12px 15px 13px; margin-top: 16px; }
+    .concepts h2 { margin-bottom: 8px; }
+    .concept-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 25px; }
+    .concept-grid h3 { font-size: 10pt; font-weight: 650; color: #365f4c; margin-bottom: 4px; }
+    .concept-grid p { font-size: 9.6pt; line-height: 1.45; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: auto; padding-top: 10px; border-top: 1px solid #dbe3d9; font-size: 8.6pt; color: #6c776f; }
+    footer a { color: #345d79; font-weight: 600; text-decoration: none; }
+    section, figure, li { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div class="eyebrow"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Data structures · Mini project</div>
+      <h1>Tower of Hanoi</h1>
+      <p class="subtitle">A simple guide to our project</p>
+      <p class="intro">Our project is an interactive website. Students can watch the puzzle being solved or play it themselves, while learning how <strong>recursion</strong> works.</p>
+    </header>
+
+    <section class="puzzle" aria-labelledby="puzzle-heading">
+      <div>
+        <h2 id="puzzle-heading">What is Tower of Hanoi?</h2>
+        <p>It is a puzzle with <strong>three rods</strong> and disks of different sizes. Move all disks from <strong>A to C</strong>, using B as a helper.</p>
+        <ul>
+          <li>Move only one disk at a time.</li>
+          <li>Only the top disk can be moved.</li>
+          <li>Never place a larger disk on a smaller disk.</li>
+        </ul>
+      </div>
+      <figure aria-label="Starting arrangement of a three disk Tower of Hanoi puzzle">
+        <svg class="diagram" viewBox="0 0 252 140" role="img" aria-labelledby="diagram-title">
+          <title id="diagram-title">Three disks start on rod A. Rod B is the helper and rod C is the goal.</title>
+          <g stroke="#9da897" stroke-width="3" stroke-linecap="round">
+            <line x1="43" y1="28" x2="43" y2="103" />
+            <line x1="126" y1="28" x2="126" y2="103" />
+            <line x1="209" y1="28" x2="209" y2="103" />
+            <line x1="9" y1="104" x2="242" y2="104" />
+          </g>
+          <rect x="10" y="86" width="66" height="16" rx="3" fill="#8b9f8f" />
+          <rect x="19" y="67" width="48" height="16" rx="3" fill="#d7bb76" />
+          <rect x="28" y="48" width="30" height="16" rx="3" fill="#b96349" />
+          <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">
+            <text x="43" y="60" fill="#ffffff">1</text>
+            <text x="43" y="79" fill="#40351c">2</text>
+            <text x="43" y="98" fill="#213529">3</text>
+          </g>
+          <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" fill="#425449">
+            <text x="43" y="122" font-size="12" font-weight="600">A</text>
+            <text x="126" y="122" font-size="12" font-weight="600">B</text>
+            <text x="209" y="122" font-size="12" font-weight="600">C</text>
+            <text x="43" y="137" font-size="9">Start</text>
+            <text x="126" y="137" font-size="9">Helper</text>
+            <text x="209" y="137" font-size="9">Goal</text>
+          </g>
+        </svg>
+        <figcaption class="formula"><strong>Minimum moves = 2ⁿ − 1</strong><small>n = number of disks · 3 disks need 7 moves</small></figcaption>
+      </figure>
+    </section>
+
+    <div class="middle">
+      <section class="tech" aria-labelledby="tech-heading">
+        <h2 id="tech-heading">Technologies we used</h2>
+        <dl>
+          <div><dt>React</dt><dd>Builds the interactive screen and controls.</dd></div>
+          <div><dt>JavaScript</dt><dd>Handles puzzle rules, recursion, timers, and animations.</dd></div>
+          <div><dt>HTML and CSS</dt><dd>Create the page structure, layout, and colors.</dd></div>
+          <div><dt>Node.js and Vite</dt><dd>Run the project during development and prepare it for hosting.</dd></div>
+          <div><dt>Lucide React</dt><dd>Provides the button icons.</dd></div>
+          <div><dt>Nginx and Hostinger VPS</dt><dd>Serve the website online.</dd></div>
+        </dl>
+        <p class="browser-note">The puzzle runs in the browser. We do not use a database or a separate backend API.</p>
+      </section>
+
+      <section class="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">What we implemented</h2>
+        <ul>
+          <li>Choose <strong>1 to 7 disks</strong>.</li>
+          <li><strong>Learn mode:</strong> Auto-run, pause, resume, and step forward or backward.</li>
+          <li>Adjust the speed from <strong>0.5× to 4×</strong>.</li>
+          <li>Watch animated disks, a timer, and step progress.</li>
+          <li>See function calls, the call stack, highlighted algorithm steps, and return values.</li>
+          <li><strong>Play mode:</strong> Click or drag disks, get feedback on invalid moves, and undo moves.</li>
+          <li>View move history, move counts, function-call counts, and the final result.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="concepts" aria-labelledby="concepts-heading">
+      <h2 id="concepts-heading">The data structures behind it</h2>
+      <div class="concept-grid">
+        <div><h3>Recursion and the base case</h3><p>A function calls itself to solve a smaller problem. Move the smaller disks aside, move the largest disk, then place the smaller disks on it. With only one disk left, move it directly. This is the <strong>base case</strong>.</p></div>
+        <div><h3>Stacks and function calls</h3><p>Each rod is an array used as a <strong>stack</strong>: the last disk placed is the first one removed. The <strong>call stack</strong> shows running and waiting calls. Each completed call returns its move count.</p></div>
+      </div>
+    </section>
+
+    <footer><span>Group overview · The Recursion Lab</span><a href="https://toh.dhanwardhan.com">Try the project: toh.dhanwardhan.com</a></footer>
+  </main>
+</body>
+</html>
